@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>鱼塘里的秘密 · 一个公式的冒险</title>
+<title>The Secret of the Fish Pond · A One-Formula Adventure</title>
 <style>
   :root{
     --blue:#3b82f6; --teal:#14b8a6; --green:#10b981; --amber:#f59e0b;
@@ -121,8 +121,61 @@
   .btn-prev:disabled{opacity:.35;cursor:not-allowed}
   .btn-next{background:var(--blue);color:#fff;box-shadow:0 4px 0 #1d4ed8}
   .btn-next:active{transform:translateY(2px);box-shadow:0 2px 0 #1d4ed8}
+  .reset-fab{position:fixed;top:18px;right:18px;z-index:70;background:#fff;color:var(--muted);
+    border:2px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer}
+  .reset-fab:hover{color:var(--rose);border-color:var(--rose)}
   .pg{font-size:14px;color:var(--muted);font-weight:700;min-width:52px;text-align:center}
   .pg b{color:#1d4ed8;font-size:18px}
+
+  /* ---- Abstraction demo (step 2) ---- */
+  .abstract-demo{background:var(--soft);border:1px solid var(--line);border-radius:16px;
+    padding:14px 16px;margin:14px 0;text-align:center;overflow:hidden}
+  .abs-fish{display:flex;justify-content:center;gap:6px;font-size:28px;margin:4px 0 2px;
+    max-height:60px;overflow:hidden;transition:max-height .4s ease,opacity .4s ease}
+  .abstract-demo.collapsed .abs-fish{max-height:0;opacity:0;margin:0}
+  .abs-labels{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;color:var(--muted);
+    font-size:12.5px;margin:2px 0 6px;max-height:28px;overflow:hidden;transition:max-height .4s ease,opacity .4s ease}
+  .abstract-demo.collapsed .abs-labels{max-height:0;opacity:0;margin:0}
+  .abs-reveal{max-height:0;opacity:0;overflow:hidden;transition:max-height .5s ease .1s,opacity .4s ease .1s}
+  .abstract-demo.collapsed .abs-reveal{max-height:340px;opacity:1}
+  .abs-q{font-size:14.5px;margin:4px 0 10px}
+  .abs-bar{height:24px;background:#fff;border:1px solid var(--line);border-radius:999px;
+    overflow:hidden;max-width:360px;margin:0 auto}
+  .abs-bar-fill{width:0;height:100%;background:linear-gradient(90deg,#14b8a6,#34d399);
+    border-radius:999px;transition:width .6s ease .15s}
+  .abstract-demo.collapsed .abs-bar-fill{width:60%}
+  .abs-p{font-size:14.5px;margin:10px 0 2px;color:var(--fg)}
+  .abs-p b{font-size:22px;color:#0e7490}
+  .abs-p small{font-size:12.5px;color:var(--muted)}
+  .abs-sub{font-size:13px;color:#334155;background:#fff;border:1px dashed #cbd5e1;
+    border-radius:10px;padding:7px 12px;max-width:430px;margin:8px auto 0;line-height:1.6}
+  .abs-note{font-size:12.5px;color:var(--muted);margin:6px 0 2px}
+  .code-block{margin-top:14px;border-radius:12px;overflow:hidden;border:1px solid #1e293b}
+  .code-cap{background:#0f172a;color:#cbd5e1;font-size:12.5px;padding:7px 12px}
+  .code{background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:13px;line-height:1.7;margin:0;padding:8px 14px 12px;white-space:pre;overflow-x:auto}
+  .abs-btn{margin-top:10px;border:none;border-radius:12px;background:var(--teal);color:#fff;
+    font-size:14px;font-weight:800;padding:10px 18px;cursor:pointer}
+  .abs-btn:hover{filter:brightness(1.05)}
+
+  /* ---- Growth vs harvest (step 6) ---- */
+  .balance{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .balance .bcap{display:flex;justify-content:space-between;align-items:center;gap:8px;
+    font-size:13.5px;color:var(--muted);margin:3px 0}
+  .balance .bcap b{color:var(--fg)}
+  .bal-track{height:26px;background:#f1f5f9;border-radius:999px;overflow:hidden;margin:8px 0}
+  .bal-fill{height:100%;border-radius:999px;transition:width .3s ease}
+  .bal-fill.safe{background:linear-gradient(90deg,#10b981,#34d399)}
+  .bal-fill.risk{background:linear-gradient(90deg,#f43f5e,#fb7185)}
+  .baltag{font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:999px}
+  .baltag.safe{background:#dcfce7;color:#065f46}
+  .baltag.risk{background:#fee2e2;color:#9f1239}
+
+  /* ---- Summary (step 7) ---- */
+  .summary-flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+  .sf-item{background:var(--soft);border:2px solid #0ea5e9;border-radius:14px;padding:11px 16px;
+    font-weight:800;font-size:15px;color:#0c4a6e}
+  .sf-arrow{font-size:20px;color:var(--muted);font-weight:800}
 
   @media (max-width:560px){
     header.top h1{font-size:24px}
@@ -132,9 +185,11 @@
 </head>
 <body>
 
+<button id="resetBtn" class="reset-fab" title="Reset all sliders and quizzes">↺ Reset</button>
+
 <header class="top">
-  <h1>🐟 鱼塘里的秘密</h1>
-  <p class="sub">一个公式的冒险 · 不用背，动手玩就懂</p>
+  <h1>🐟 The Secret of the Fish Pond</h1>
+  <p class="sub">A one-formula adventure · Don't memorise, just play</p>
   <div class="dots" id="dots">
     <button class="dot" data-dot="1">1</button>
     <button class="dot" data-dot="2">2</button>
@@ -143,183 +198,218 @@
     <button class="dot" data-dot="5">5</button>
     <button class="dot" data-dot="6">6</button>
   </div>
-  <div class="step-label">第 <b id="curStep">1</b> / 6 步</div>
+  <div class="step-label">Step <b id="curStep">1</b> / 6</div>
 </header>
 
 <div class="wrap">
 
-  <!-- ① 你的鱼塘 -->
+  <!-- ① Your Pond -->
   <div class="step-view on" style="--ac:#3b82f6" data-step="1">
-    <span class="step">① 你的鱼塘</span>
-    <h2>今天我们要玩的这个模型，是一个关于「永续经营」的探究实验</h2>
-    <p>思考一下：一个鱼塘，<b>每年的可持续最大捕捞量是多少？</b></p>
-    <div class="callout">👉 待会儿大家在操作时，每遇到一个<b>可以点击或拖动的控件</b>，先停下来猜猜看结果会怎么变。不用担心选错——把模型当作你的<b>实验桌</b>，用你的操作把背后的规律「玩」出来！</div>
+    <span class="step">① Your Pond</span>
+    <h2>Today we're playing with a model — an experiment in sustainable business</h2>
+    <p>Think about it: a fish pond — <b>what is the maximum sustainable catch per year?</b></p>
+    <div class="callout">👉 As you go, every time you meet a <b>clickable or draggable control</b>, pause and guess how the result will change. Don't worry about being wrong — treat the model as your <b>lab bench</b> and play the pattern out with your actions!</div>
   </div>
 
-  <!-- ② 一个数 -->
+  <!-- ② One Number -->
   <div class="step-view" style="--ac:#14b8a6" data-step="2">
-    <span class="step">② 一个数</span>
-    <h2>把一塘鱼，变成一个数</h2>
-    <p>要研究这个鱼塘，如果我们去数每条鱼多大、游在哪儿、是公是母，那可太复杂了。科学家建立模型的第一步，就是抓住核心——把整个池塘简化为一个数：鱼占池塘的拥挤程度 <code>P</code>（<code>0</code> 代表空池塘，<code>1</code> 代表全装满了）。</p>
-    <div class="terms">
-      <div class="term"><b>① 生长的力量</b>鱼生小鱼，取决于繁殖速度 <code>r</code> 和现有的基数，也就是 <code>r · 这一代</code>。生得越快、基数越大，数量就越疯长。</div>
-      <div class="term"><b>② 环境的阻力</b>池塘装不下那么多，越满越生不动，所以还要乘上「剩余空间」<code>(1 − 这一代)</code>。空间有限，越接近装满，阻力就越大。</div>
+    <span class="step">② One Number</span>
+    <h2>Turn a pond of fish into one number</h2>
+    <p>To study this pond, counting every fish — how big it is, where it swims, male or female — would be far too complex. The first step of modelling is to grasp the core: reduce the whole pond to a single number — how full the pond is, <code>P</code> (<code>0</code> = empty, <code>1</code> = full).</p>
+    <div class="abstract-demo" id="abstractDemo">
+      <div class="abs-fish"><span>🐟</span><span>🐠</span><span>🐟</span><span>🐡</span><span>🐟</span><span>🐠</span></div>
+      <div class="abs-labels"><span>How big?</span><span>Where?</span><span>Male or female?</span></div>
+      <div class="abs-reveal">
+        <p class="abs-q">We stop counting every fish and ask one thing: <b>how full is the pond?</b></p>
+        <div class="abs-bar"><div class="abs-bar-fill"></div></div>
+        <p class="abs-p"><b>P = 0.6</b>　= pond 60% full</p>
+        <p class="abs-sub">Where does it come from? Example: the pond holds <b>1000</b> fish and currently has <b>600</b> → 600 ÷ 1000 = <b>0.6</b></p>
+        <p class="abs-note">P is not fixed: as the fish change, P changes too (0 = empty, 1 = full)</p>
+      </div>
+      <button class="abs-btn" id="absBtn">▶ Click: turn a pond of fish into one number</button>
     </div>
-    <div class="formula">下一代 = r · 这一代 · (1 − 这一代)</div>
-    <p>生态系统能不能稳定，就看「油门」和「刹车」怎么配合。这就是数学建模最厉害的地方——<b>抓大放小</b>。我们不用关心某条具体的鱼，只要盯紧<b>「总量」这一个数</b>，就能用这套简短的规则预测未来。</p>
+    <div class="terms">
+      <div class="term"><b>① The force of growth</b>Fish make new fish, depending on the growth rate <code>r</code> and the current base — i.e. <code>r · this generation</code>. Faster growth and a bigger base mean the population explodes.</div>
+      <div class="term"><b>② Environmental resistance</b>The pond can't hold that many — the fuller it is, the slower they grow — so we also multiply by the "spare space" <code>(1 − this generation)</code>. Space is limited; the closer to full, the stronger the resistance.</div>
+    </div>
+    <div class="formula">next = <span style="color:#16a34a">r · this gen.</span> · <span style="color:#e11d48">(1 − this gen.)</span></div>
+    <div class="callout" style="margin-top:10px">💡 <b>Why multiply by that extra term?</b> Most people first think "next = r × this generation" — but then the fish would <b>grow forever</b> and burst the pond. The extra term <b>(1 − this generation)</b> is <b>environmental resistance</b>: the fuller the pond, the smaller it gets, the more growth slows. That term is exactly what lets the population settle.</div>
+    <p>Whether the ecosystem settles depends on how the "accelerator" and the "brake" work together. That's the power of modelling — <b>keep the big, drop the small</b>. We don't care about any single fish; we watch <b>one number, the total</b>, and predict the future with this short rule.</p>
+    <details open style="margin-top:14px">
+      <summary>🧩 Same equation, three representations (Unplugged → Scratch → Python)</summary>
+      <p style="font-size:13.5px;color:var(--muted);line-height:1.9;margin:8px 0 0">① Unplugged: students count fish and hand-calculate "this gen. × r × (1 − this gen.)"<br>② Scratch: build the same rule with blocks<br>③ Python: write a for-loop (updated once a day)</p>
+    </details>
+    <div class="code-block">
+      <div class="code-cap">💻 The code students really write is a loop that updates every day (this is the "coding-based" part):</div>
+      <pre class="code">for day in range(100):
+    growth = r * P * (1 - P)   # how many fish are born today
+    P = P + growth             # tomorrow = today + growth
+
+# in step 6, also subtract the catch H:
+#   P = P + growth - H</pre>
+    </div>
   </div>
 
-  <!-- ③ 动手 -->
+  <!-- ③ Hands-on -->
   <div class="step-view" style="--ac:#10b981" data-step="3">
-    <span class="step">③ 动手</span>
-    <h2>轮到你拧旋钮了</h2>
-    <p>理论推导完了，现在把「控制权」交给你们。大家面前有几个预设按钮和一条滑块，咱们可以来观察鱼塘的命运。</p>
+    <span class="step">③ Hands-on</span>
+    <h2>Your turn to turn the knob</h2>
+    <p>The theory is done — now you take control. You have some preset buttons and a slider; let's watch the fate of the pond.</p>
+    <div class="q" style="margin:0 0 16px">
+      <div class="qt">🤔 Guess first: set <b>r</b> to <b>2.5</b> — what happens to the fish?</div>
+      <div class="opts">
+        <button data-correct="0">Dies out</button>
+        <button data-correct="1">Settles at one number</button>
+        <button data-correct="0">Grows until full</button>
+      </div>
+      <div class="fb good">✅ Yes! The fish settle at the <b>carrying capacity</b> (~60%). Drag r to 2.5 to verify.</div>
+      <div class="fb bad">❌ Think again — fish grow, but the pond can't hold them all, so they <b>settle</b> at the carrying capacity.</div>
+    </div>
 
     <div class="ctrl">
-      <label>增长率 r <b id="rVal">2.50</b></label>
+      <label>Growth rate r <b id="rVal">2.50</b></label>
       <input type="range" id="r" min="0.80" max="3.00" step="0.01" value="2.50">
       <div class="presets">
-        <button data-r="0.80">r = 0.8<br><small>消失</small></button>
-        <button data-r="1.50">r = 1.5<br><small>稳定·稀</small></button>
-        <button data-r="2.50">r = 2.5<br><small>稳定·适中</small></button>
-        <button data-r="2.90">r = 2.9<br><small>稳定·快满</small></button>
+        <button data-r="0.80">r = 0.8<br><small>dies out</small></button>
+        <button data-r="1.50">r = 1.5<br><small>stable · sparse</small></button>
+        <button data-r="2.50">r = 2.5<br><small>stable · moderate</small></button>
+        <button data-r="2.90">r = 2.9<br><small>stable · nearly full</small></button>
       </div>
     </div>
 
     <div class="readout">
-      <div class="stat"><div class="k">现在是什么情况</div><div class="v" id="behavior">稳定（到达承载力）</div></div>
-      <div class="stat"><div class="k">最后停在</div><div class="v" id="stable">0.600</div></div>
-      <div class="stat"><div class="k">画了多少代</div><div class="v">80</div></div>
+      <div class="stat"><div class="k">Current state</div><div class="v" id="behavior">Stable (at carrying capacity)</div></div>
+      <div class="stat"><div class="k">Settles at (= 1 − 1/r)</div><div class="v" id="stable">0.600</div></div>
     </div>
+    <p id="stableHint" style="margin:10px 0 0;background:#eef2ff;border-left:4px solid #2563eb;padding:9px 12px;border-radius:8px;color:#1f2937;font-size:13.5px;line-height:1.7"></p>
 
     <div class="pond-panel">
       <div class="pond" id="pond"></div>
       <div class="pond-capt" id="pondCapt"></div>
     </div>
 
-    <div class="row" style="margin-top:16px">
-      <div style="flex:1;min-width:270px">
-        <canvas id="chart" width="820" height="360"></canvas>
-        <div class="capt">左 —— <b>时间序列</b>：一代一代发生了什么。</div>
-      </div>
-      <div style="flex:1;min-width:270px">
-        <details>
-          <summary>🔍 进阶：蛛网图看「为什么」（看不懂可跳过）</summary>
-          <canvas id="cobweb" width="820" height="360"></canvas>
-          <div class="capt">橙色线怎么走，鱼群就怎么变。</div>
-          <p style="font-size:13.5px;color:var(--muted);line-height:1.8;margin:10px 0 0">每一代都是<b>一竖一横</b>：求「下一代」＝竖直走到蓝曲线；把「下一代」变成这一代＝水平走到灰斜线，所以拼出「回字形」。<b>回字越绕越小</b>＝鱼群稳稳地落进「承载力」那个点。</p>
-        </details>
-      </div>
+    <div style="margin-top:16px">
+      <canvas id="chart" width="820" height="360"></canvas>
+      <div class="capt">Left — <b>time series</b>: what happens generation by generation.</div>
     </div>
 
-    <p class="hint"><b>1. 先点 r = 2.5</b>：注意看折线图，线是不是慢慢变成了一条水平线？这说明鱼群<b>稳定在「承载力」</b>上。<br><b>2. 再试试 r = 1.5</b>：也稳定，但停在<b>更低</b>的位置——说明 r 决定了塘里最终能养多少鱼。<br><b>3. 试试 r = 0.8</b>：鱼群一路掉到 0——生得太慢，鱼群<b>消失了</b>。</p>
+    <p class="hint"><b>1. Try r = 2.5</b>: watch the line — does it slowly become flat? That means the fish <b>settle at the carrying capacity</b>.<br><b>2. Try r = 1.5</b>: still stable, but at a <b>lower</b> level — so r decides how many fish the pond can sustain.<br><b>3. Try r = 0.8</b>: the fish fall to 0 — growth too slow, the population <b>dies out</b>.</p>
     <details style="margin-top:14px">
-      <summary>💡 为什么鱼群会「稳定」在承载力？（看得懂更好）</summary>
-      <p style="font-size:13.5px;color:var(--muted);line-height:1.8;margin:8px 0 0">鱼一多，剩余空间 <code>(1−P)</code> 就变小，增长变慢；鱼一少，空间又变大，增长变快。这一来一回，鱼群就「软着陆」停在一个<b>不多不少</b>的位置：<code>P* = 1 − 1/r</code>。这个位置就是<b>承载力</b>——塘里能长期养活的鱼。<br><br>所以 <code>r</code> 越大，最终养的鱼越多：r=2 时停在 50%，r=2.9 时停在约 66%。</p>
+      <summary>💡 Why does the population settle at the carrying capacity? (optional)</summary>
+      <p style="font-size:13.5px;color:var(--muted);line-height:1.8;margin:8px 0 0">More fish → less spare space <code>(1−P)</code> → slower growth; fewer fish → more space → faster growth. Back and forth, the population makes a "soft landing" at a <b>just-right</b> point: <code>P* = 1 − 1/r</code>. That is the <b>carrying capacity</b> — the fish the pond can sustain long-term.<br><br>So the bigger <code>r</code>, the more fish: r=2 settles at 50%, r=2.9 at about 66%.</p>
     </details>
   </div>
 
-  <!-- ④ 全图 -->
+  <!-- ④ Full Picture -->
   <div class="step-view" style="--ac:#f59e0b" data-step="4">
-    <span class="step">④ 全图</span>
-    <h2>r 越大，塘里最终能养多少鱼？</h2>
-    <p>一个个 r 慢慢试太慢了。不如一次全画出来——这张图告诉你：<b>不同的 r，鱼群最终会稳定在多少鱼</b>。</p>
+    <span class="step">④ Full Picture</span>
+    <h2>Bigger r — how many fish can the pond sustain?</h2>
+    <p>Trying r one by one is slow. Let's draw them all at once — this chart shows <b>where the population settles for each r</b>.</p>
+
+    <div class="q" style="margin:0 0 16px">
+      <div class="qt">🤔 Guess: from r=1 to r=3, how does the settled population change?</div>
+      <div class="opts">
+        <button data-correct="0">Goes down (fewer)</button>
+        <button data-correct="1">Goes up (more)</button>
+        <button data-correct="0">Stays the same</button>
+      </div>
+      <div class="fb good">✅ Yes! The bigger r, the higher the carrying capacity P* = 1 − 1/r (r=2 → 50%, r=2.9 → ~66%). Drag the red line to verify.</div>
+      <div class="fb bad">❌ Think again — bigger r means stronger growth, so the population settles higher (higher carrying capacity).</div>
+    </div>
 
     <div class="canvasstack">
       <canvas id="capacity" width="820" height="300"></canvas>
       <canvas id="capacityOverlay" class="overlay" width="820" height="300"></canvas>
     </div>
-    <p class="hint"><b>1. 横轴是增长率 r，纵轴是稳定后的鱼量 P*。</b><br><b>2. 红竖线就是你现在的 r</b>——点一下或左右拖动红竖线，看它对应多少鱼。<br>从左往右看：r 越大，最终养的鱼越多（r=2 → 50%，r=2.9 → 约 66%）。</p>
+    <p class="hint"><b>1. The x-axis is the growth rate r; the y-axis is the settled population P*.</b><br><b>2. The red line is your current r</b> — click or drag it to see the matching fish.<br>Left to right: bigger r → more fish (r=2 → 50%, r=2.9 → ~66%).</p>
+    <div class="formula" id="capReadout" style="font-size:17px;margin-top:14px">r = 2.50 → settles at 60%</div>
   </div>
 
-  <!-- ⑤ 考你 -->
-  <div class="step-view" style="--ac:#8b5cf6" data-step="5">
-    <span class="step">⑤ 考你</span>
-    <h2>先猜，再点答案</h2>
-    <p class="lead">别急着看答案。先自己猜一个，再点选项看对不对。点击就会显示解析，下面也有参考答案。</p>
+  <!-- ⑤ How Many Fish -->
+  <div class="step-view" style="--ac:#f43f5e" data-step="5">
+    <span class="step">⑤ How Many Fish</span>
+    <h2>Back to the start: how many can you sell?</h2>
+    <p>Drag the two sliders. You'll see: as long as <b>you sell no more than the population grows</b>, the pond holds and you can fish every year.</p>
 
-    <div class="q">
-      <div class="qt">1. 为什么鱼不会无限涨到 1 以上？</div>
+    <div class="q" style="margin:0 0 16px">
+      <div class="qt">🤔 Guess: raise H (sell too much) — what happens to the fish?</div>
       <div class="opts">
-        <button data-correct="0">因为 r 小于 1</button>
-        <button data-correct="1">因为塘满了，鱼就生不动了</button>
+        <button data-correct="0">Stays stable</button>
+        <button data-correct="1">Crashes to 0, pond emptied</button>
+        <button data-correct="0">Actually more</button>
       </div>
-      <div class="fb" data-fb="good">✅ 对 —— <code>(1−P)</code> 就是「还剩多少空间」：P 越接近 1，空间越小，增长越慢，直到停在承载力。</div>
-      <div class="fb" data-fb="bad">❌ 真正拦住 P 的是 <code>(1−P)</code> —— 那就是「塘装不下」这件事，也就是承载力。</div>
+      <div class="fb good">✅ Yes! You take more than the pond can replace; every generation is in deficit, so the fish crash to 0 (collapse). Drag H to the max.</div>
+      <div class="fb bad">❌ Think again — if you sell too much, the population can't recover and crashes to 0.</div>
     </div>
-
-    <div class="q">
-      <div class="qt">2. r = 2.5 时，很多代之后鱼群会怎样？</div>
-      <div class="opts">
-        <button data-correct="0">一直涨，直到爆满</button>
-        <button data-correct="1">稳定在一个固定值（承载力）</button>
-        <button data-correct="0">衰减到 0</button>
-      </div>
-      <div class="fb" data-fb="good">✅ 对 —— 鱼群<b>稳定在承载力</b> P* = 1 − 1/2.5 = 0.6（塘满 60%），不再变化。</div>
-      <div class="fb" data-fb="bad">❌ 再想想 —— r=2.5 时鱼先涨，但塘的空间越来越小，最后稳稳停在 60% 左右，既不爆满也不消失。</div>
-    </div>
-
-    <div class="q">
-      <div class="qt">3. 每年卖鱼卖太多，会怎样？</div>
-      <div class="opts">
-        <button data-correct="0">没什么影响</button>
-        <button data-correct="1">鱼群一路掉到 0，鱼塘卖空</button>
-      </div>
-      <div class="fb" data-fb="good">✅ 对 —— 卖得比鱼群能补的还多，鱼就越来越少，最后<b>崩塘</b>。</div>
-      <div class="fb" data-fb="bad">❌ 卖太多 = 每一代都「入不敷出」，鱼群会一路掉到 0。</div>
-    </div>
-
-    <details style="margin-top:12px">
-      <summary>参考答案（先自己预测再看）</summary>
-      <p>1️⃣ 鱼不超 1 → <b>塘满了生不动</b>（承载力）。<br>2️⃣ r=2.5 → <b>稳定在 60%</b>（承载力 P*=1−1/r）。<br>3️⃣ 卖太多 → <b>鱼群崩到 0</b>。</p>
-    </details>
-  </div>
-
-  <!-- ⑥ 算条数 -->
-  <div class="step-view" style="--ac:#f43f5e" data-step="6">
-    <span class="step">⑥ 算条数</span>
-    <h2>回到开头：到底能卖几条？</h2>
-    <p>拖下面两个滑块。你会发现：只要<b>每年卖的量不超过鱼群的增长量</b>，鱼群就能稳住、年年有鱼卖。</p>
 
     <div class="ctrl">
-      <label>增长率 r <b id="rVal2">2.80</b></label>
+      <label>Growth rate r <b id="rVal2">2.80</b></label>
       <input type="range" id="r2" min="1.20" max="2.90" step="0.01" value="2.80">
     </div>
     <div class="ctrl" style="margin-top:14px">
-      <label>每年卖的比例 H <b id="hVal">0.10</b></label>
+      <label>Fraction harvested H <b id="hVal">0.10</b></label>
       <input type="range" id="h" min="0.00" max="0.40" step="0.01" value="0.10">
     </div>
 
     <div class="readout">
-      <div class="stat"><div class="k">最多能卖</div><div class="v" id="hMaxVal">289 条/年</div></div>
-      <div class="stat"><div class="k">你现在卖</div><div class="v" id="curFishVal">100 条/年</div></div>
+      <div class="stat"><div class="k">Max harvest</div><div class="v" id="hMaxVal">289 /year</div></div>
+      <div class="stat"><div class="k">You sell</div><div class="v" id="curFishVal">100 /year</div></div>
+    </div>
+
+    <div class="balance">
+      <div class="bcap"><span>🐟 Max the population can "grow" per year</span><b id="balCap">289 /year</b></div>
+      <div class="bal-track"><div class="bal-fill safe" id="balFill" style="width:35%"></div></div>
+      <div class="bcap"><span>🎣 You sell now</span><span><b id="balSell">100 /year</b>　<span class="baltag safe" id="balTag">✓ Safe</span></span></div>
+    </div>
+
+    <div class="pond-panel">
+      <div class="pond" id="pond6"></div>
+      <div class="pond-capt" id="pondCapt6"></div>
     </div>
     <div style="margin-top:12px">
-      <span class="live-tag" id="harvestTag">✓ 安全 —— 每年卖 100 条没问题</span>
+      <span class="live-tag" id="harvestTag">✓ Safe — selling 100 a year is fine</span>
     </div>
 
     <div style="margin-top:16px">
       <canvas id="harvest" width="820" height="300"></canvas>
-      <div class="capt">卖了鱼之后，鱼群会怎样：<b>绿色</b>＝稳住，年年有鱼卖；<b>红色</b>＝一路掉到 0，鱼塘卖空。</div>
+      <div class="capt">After harvesting: <b>green</b> = holds, fish every year; <b>red</b> = crashes to 0, pond emptied.</div>
     </div>
 
-    <p class="hint" id="harvestDetail">最多能卖 ≈ 289 条/年，你现在卖 100 条，安全且有余量。</p>
+    <p class="hint" id="harvestDetail">Max ≈ 289 /year; you sell 100 — safe, with room to spare.</p>
 
-    <div class="callout">🎯 <b>答案出来了：</b>最大可持续捕捞量 <code>H_max = (r−1)² / (4r)</code>，而且<b>永远超不过鱼塘总容量的 1/3</b>。以 r = 2.8、塘里 1000 条为例：<b>每年最多可持续卖 ≈ 289 条</b>。再多一点，鱼群就一路掉到 0。</div>
+    <div class="callout">🎯 <b>The answer:</b> the maximum sustainable catch <code>H_max = (r−1)² / (4r)</code>, and it <b>never exceeds 1/3 of the pond</b>. For r = 2.8 and 1000 fish: <b>at most ≈ 289 fish per year</b>. Any more and the fish crash to 0.</div>
   </div>
 
-  <!-- 给老师的话 -->
+  <!-- ⑥ Summary -->
+  <div class="step-view" style="--ac:#0ea5e9" data-step="6">
+    <span class="step">⑥ Summary</span>
+    <h2>One sentence to remember the model</h2>
+    <div class="summary-flow">
+      <div class="sf-item">🐟 Fish grow</div>
+      <div class="sf-arrow">→</div>
+      <div class="sf-item">🏞️ The pond is limited</div>
+      <div class="sf-arrow">→</div>
+      <div class="sf-item">⚖️ Settle at carrying capacity</div>
+      <div class="sf-arrow">→</div>
+      <div class="sf-item">🎣 Harvest < growth = sustainable</div>
+    </div>
+    <div class="formula">P(t+1) = r · P · (1 − P)　→　settles at P* = 1 − 1/r</div>
+    <div class="callout">🎯 <b>Conclusion:</b> for r = 2.8 and 1000 fish, the max sustainable catch is <b>≈ 289 /year</b>, never more than <b>1/3</b> of the total. Any more and the fish crash to 0.</div>
+    <p class="hint">You just did what a scientist does: turn a real question → into a model → find the answer by experiment. That is <b>computational thinking</b>.</p>
+  </div>
+
+  <!-- For the teacher -->
   <details class="teacher">
-    <summary>🧑‍🏫 给老师 / 评委的话（学生看不到也不影响）</summary>
-    <p>这一段把活动对应到计算思维：把一塘鱼简化成一个数 P = <b>抽象</b>；一条迭代规则反复运行 = <b>算法</b>；调 r 看鱼群最终稳定在多少 = <b>建模</b>；先预测再验证、并判断「可持续捕捞」范围 = <b>评估</b>。教学主线是「不插电数鱼 → Scratch 迭代 → Python」三种表示（见 Lecture 9）。常见误区：以为「r 越高鱼越多」（实际受承载力限制）、混淆 r（速度）和 P（饱满度）。配套教师笔记见 <code>INT6064 小组项目-教师笔记-Logistic.docx</code>。</p>
+    <summary>🧑‍🏫 For the teacher / assessor (students can ignore)</summary>
+    <p>This maps the activity to CT: reducing a pond to one number P = <b>abstraction</b>; one iteration rule run repeatedly = <b>algorithms</b>; changing r to see where the population settles = <b>modelling</b>; predict-then-verify and judging the sustainable range = <b>evaluation</b>. The teaching line is three representations — unplugged counting → Scratch → Python (see Lecture 9). Common misconceptions: "higher r = more fish" (capped by carrying capacity), and confusing r (speed) with P (fullness). See the teacher notes: <code>the teacher notes file</code>.</p>
   </details>
 
 </div>
 
 <footer class="navfoot">
-  <button class="btn btn-prev" id="prevBtn" disabled>← 上一步</button>
-  <div class="pg">第 <b id="pgNow">1</b> / 6 步</div>
-  <button class="btn btn-next" id="nextBtn">下一步 →</button>
+  <button class="btn btn-prev" id="prevBtn" disabled>← Back</button>
+  <div class="pg">Step <b id="pgNow">1</b> / 6</div>
+  <button class="btn btn-next" id="nextBtn">Next →</button>
 </footer>
 
 <script>
@@ -328,11 +418,8 @@ const rVal = document.getElementById('rVal');
 const behavior = document.getElementById('behavior');
 const stable = document.getElementById('stable');
 const chart = document.getElementById('chart');
-const cobweb = document.getElementById('cobweb');
 const ctx = chart.getContext('2d');
 const W = chart.width, H = chart.height;
-
-const R0 = 0.8, R1 = 3.0;
 
 function logistic(r, P0, gens){
   const P = [P0];
@@ -340,18 +427,18 @@ function logistic(r, P0, gens){
   return P;
 }
 
-// 判断长期行为：r<1 消失；1≤r≤3 稳定在承载力
+// Long-term behaviour: r<1 dies out; 1≤r≤3 settles at carrying capacity
 function classify(r){
-  if(r < 1) return {type:'die-out'};
+  if(r <= 1) return {type:'die-out'};
   return {type:'stable', fixed: 1 - 1/r};
 }
 
 function behaviorLabel(cls){
-  if(cls.type==='die-out') return '消失（生得太慢）';
-  return '稳定（到达承载力）';
+  if(cls.type==='die-out') return 'dies out (growth too slow)';
+  return 'stable (at carrying capacity)';
 }
 
-// ---- 鱼塘可视化 ----
+// ---- Pond visualisation ----
 const MAX_FISH = 20;
 const pond = document.getElementById('pond');
 const pondCapt = document.getElementById('pondCapt');
@@ -366,7 +453,7 @@ function renderPond(P){
     for(let i=0;i<n;i++) s += '<span class="fish" style="animation-delay:' + ((i%6)*0.18).toFixed(2) + 's">🐟</span>';
     pond.innerHTML = s;
   }
-  pondCapt.textContent = '塘里现在有 ' + n + ' 条鱼（占塘的 ' + Math.round(P*100) + '%）';
+  pondCapt.textContent = 'About ' + Math.round(P*1000) + ' fish now (pond holds 1000 · ' + Math.round(P*100) + '% full)';
 }
 
 function animatePond(r){
@@ -381,6 +468,35 @@ function animatePond(r){
   }, 45);
 }
 
+// ---- Step 6 pond (collapse) ----
+const pond6 = document.getElementById('pond6');
+const pondCapt6 = document.getElementById('pondCapt6');
+let pondTimer6 = null;
+let lastFishN6 = -1;
+
+function renderPond6(P){
+  const n = Math.round(P * MAX_FISH);
+  if(n !== lastFishN6){
+    lastFishN6 = n;
+    let s = '';
+    for(let i=0;i<n;i++) s += '<span class="fish" style="animation-delay:' + ((i%6)*0.18).toFixed(2) + 's">🐟</span>';
+    pond6.innerHTML = s;
+  }
+  pondCapt6.textContent = 'After harvesting, about ' + Math.round(P*1000) + ' fish remain (pond holds 1000 · ' + Math.round(P*100) + '% full)';
+}
+
+function animatePond6(r, H){
+  const P = harvestSim(r, H, 0.5, 60);
+  if(pondTimer6) clearInterval(pondTimer6);
+  let i = 0;
+  renderPond6(P[0]);
+  pondTimer6 = setInterval(() => {
+    i += 3;
+    if(i >= P.length){ i = P.length-1; clearInterval(pondTimer6); }
+    renderPond6(P[i]);
+  }, 45);
+}
+
 // ---- time series ----
 function drawTime(){
   const r = parseFloat(rSlider.value);
@@ -390,6 +506,12 @@ function drawTime(){
   rVal.textContent = r.toFixed(2);
   behavior.textContent = behaviorLabel(cls);
   stable.textContent = cls.type==='stable' ? (1 - 1/r).toFixed(3) : '0';
+  const sh = document.getElementById('stableHint');
+  if (cls.type === 'stable') {
+    sh.innerHTML = '"Settles at" = carrying capacity <b>P* = 1 − 1/r</b>: r = ' + r.toFixed(2) + ' → 1 − 1/' + r.toFixed(2) + ' = <b>' + (1 - 1/r).toFixed(3) + '</b> (' + Math.round((1 - 1/r) * 100) + '% full).';
+  } else {
+    sh.innerHTML = 'r = ' + r.toFixed(2) + ' ≤ 1: growth too slow, the fish slowly die out and settle at 0.';
+  }
 
   ctx.clearRect(0,0,W,H);
 
@@ -411,16 +533,16 @@ function drawTime(){
 
   const yAt = v => H-40 - (H-70)*v;
   if(cls.type==='stable'){
-    dashedLine(cls.fixed, '#059669', '承载力 P* = ' + cls.fixed.toFixed(3));
+    dashedLine(cls.fixed, '#059669', 'carrying capacity P* = ' + cls.fixed.toFixed(3));
   } else {
     ctx.fillStyle='#dc2626'; ctx.font='13px sans-serif'; ctx.textAlign='left';
-    ctx.fillText('⟵ 生得太慢，鱼群消失', 46, 24);
+    ctx.fillText('⟵ growth too slow — fish die out', 46, 24);
   }
 
   ctx.fillStyle='#6b7280'; ctx.textAlign='center'; ctx.font='12px sans-serif';
-  ctx.fillText('世代', W/2, H-8);
+  ctx.fillText('Generation', W/2, H-8);
   ctx.save(); ctx.translate(12, H/2); ctx.rotate(-Math.PI/2);
-  ctx.fillText('P（鱼占满塘的比例）', 0, 0); ctx.restore();
+  ctx.fillText('P (fraction of pond)', 0, 0); ctx.restore();
 
   function dashedLine(v, color, label){
     const y = yAt(v);
@@ -432,44 +554,7 @@ function drawTime(){
   }
 }
 
-// ---- cobweb ----
-function drawCobweb(){
-  const r = parseFloat(rSlider.value);
-  const c = cobweb.getContext('2d');
-  const CW = cobweb.width, CH = cobweb.height;
-  c.clearRect(0,0,CW,CH);
-  const pad = 34;
-  const pw = CW - pad*2, ph = CH - pad*2;
-  const X = v => pad + v*pw;
-  const Y = v => pad + ph - v*ph;
-
-  c.strokeStyle='#9ca3af'; c.lineWidth=1.2; c.setLineDash([5,4]);
-  c.beginPath(); c.moveTo(X(0),Y(0)); c.lineTo(X(1),Y(1)); c.stroke();
-  c.setLineDash([]);
-
-  c.strokeStyle='#2563eb'; c.lineWidth=2.2; c.beginPath();
-  for(let i=0;i<=240;i++){ const x=i/240; const y=r*x*(1-x); i? c.lineTo(X(x),Y(y)) : c.moveTo(X(x),Y(y)); }
-  c.stroke();
-
-  let x = 0.1;
-  c.strokeStyle='#d97706'; c.lineWidth=2; c.beginPath(); c.moveTo(X(x), Y(0));
-  for(let i=0;i<42;i++){
-    const y = r*x*(1-x);
-    c.lineTo(X(x), Y(y));
-    c.lineTo(X(y), Y(y));
-    x = y;
-  }
-  c.stroke();
-
-  c.fillStyle='#d97706'; c.beginPath(); c.arc(X(0.1),Y(0),4,0,7); c.fill();
-
-  c.fillStyle='#6b7280'; c.font='12px sans-serif'; c.textAlign='center';
-  c.fillText('P（当前）', CW/2, CH-6);
-  c.save(); c.translate(14, CH/2); c.rotate(-Math.PI/2);
-  c.fillText('P（下一）', 0, 0); c.restore();
-}
-
-// ---- 承载力曲线（P* = 1 − 1/r）----
+// ---- Carrying-capacity curve (P* = 1 − 1/r) ----
 const capCanvas = document.getElementById('capacity');
 const capOverlay = document.getElementById('capacityOverlay');
 const CW2 = capCanvas.width, CH2 = capCanvas.height;
@@ -481,7 +566,7 @@ function drawCapacity(){
   const xFor = r => 40 + (CW2-60)*((r-rMin)/(rMax-rMin));
   const yFor = p => CH2-40 - (CH2-70)*p;
 
-  // 网格
+  // grid
   cc.strokeStyle='#e5e7eb'; cc.lineWidth=1;
   for(let i=0;i<=4;i++){
     const y = CH2-40 - (CH2-70)*(i/4);
@@ -490,7 +575,7 @@ function drawCapacity(){
     cc.fillText((i/4).toFixed(2), 34, y+4);
   }
 
-  // 承载力曲线
+  // carrying-capacity curve
   cc.strokeStyle='#2563eb'; cc.lineWidth=2.5; cc.beginPath();
   for(let i=0;i<=240;i++){
     const r = rMin + (rMax-rMin)*i/240;
@@ -501,16 +586,20 @@ function drawCapacity(){
   cc.stroke();
 
   cc.fillStyle='#6b7280'; cc.font='12px sans-serif'; cc.textAlign='center';
-  cc.fillText('r（增长率）', CW2/2, CH2-8);
+  cc.fillText('r (growth rate)', CW2/2, CH2-8);
   cc.save(); cc.translate(14, CH2/2); cc.rotate(-Math.PI/2);
-  cc.fillText('P*（稳定后的鱼量）', 0, 0); cc.restore();
+  cc.fillText('P* (settled population)', 0, 0); cc.restore();
 }
 
 function drawCapacityMarker(){
   const r = parseFloat(rSlider.value);
-  if(r < 1) return;
   const mc = capOverlay.getContext('2d');
+  const capReadout = document.getElementById('capReadout');
   mc.clearRect(0,0,CW2,CH2);
+  if(r <= 1){
+    capReadout.textContent = 'r = ' + r.toFixed(2) + ' ≤ 1: growth too slow — fish die out';
+    return;
+  }
   const rMin = 1.0, rMax = 3.0;
   const x = 40 + (CW2-60)*((r-rMin)/(rMax-rMin));
   const p = 1 - 1/r;
@@ -520,6 +609,7 @@ function drawCapacityMarker(){
   mc.fillStyle='#dc2626'; mc.font='12px sans-serif'; mc.textAlign='center';
   mc.fillText('r = '+r.toFixed(2), x, 22);
   mc.beginPath(); mc.arc(x,y,5,0,7); mc.fill();
+  capReadout.textContent = 'r = ' + r.toFixed(2) + ' → settles at ' + Math.round(p*100) + '% (carrying capacity P* = ' + p.toFixed(2) + ')';
 }
 
 // ---- harvest section ----
@@ -570,13 +660,13 @@ function drawHarvest(r, H, ok){
   c.stroke();
 
   c.fillStyle='#6b7280'; c.textAlign='center'; c.font='12px sans-serif';
-  c.fillText('世代', HW/2, HH-8);
+  c.fillText('Generation', HW/2, HH-8);
   c.save(); c.translate(12, HH/2); c.rotate(-Math.PI/2);
-  c.fillText('P（鱼占满塘的比例）', 0, 0); c.restore();
+  c.fillText('P (fraction of pond)', 0, 0); c.restore();
 
   c.fillStyle = ok ? '#059669' : '#dc2626';
   c.font='12.5px sans-serif'; c.textAlign='left';
-  c.fillText(ok ? '⟵ 稳住，年年有鱼卖' : '⟵ 一路掉到 0，鱼塘卖空', 46, 24);
+  c.fillText(ok ? '⟵ holds — fish every year' : '⟵ crashes to 0 — pond emptied', 46, 24);
 }
 
 function updateHarvest(){
@@ -588,21 +678,31 @@ function updateHarvest(){
   const hm = hMax(r);
   const hmFish = Math.round(hm*K);
   const curFish = Math.round(H*K);
-  hMaxVal.textContent = hmFish + ' 条/年';
-  curFishVal.textContent = curFish + ' 条/年';
+  hMaxVal.textContent = hmFish + ' /year';
+  curFishVal.textContent = curFish + ' /year';
 
   let ok = false;
   if(H < hm){
     ok = true;
     harvestTag.className = 'live-tag tag-safe';
-    harvestTag.textContent = '✓ 安全 —— 每年卖 ' + curFish + ' 条没问题';
-    harvestDetail.textContent = '最多能卖 ' + hmFish + ' 条/年；你现在卖 ' + curFish + ' 条，还有余量。';
+    harvestTag.textContent = '✓ Safe — selling ' + curFish + ' a year is fine';
+    harvestDetail.textContent = 'Max ' + hmFish + ' /year; you sell ' + curFish + ' — room to spare.';
   } else {
     harvestTag.className = 'live-tag tag-risk';
-    harvestTag.textContent = '⚠ 卖太多 —— 超过 ' + hmFish + ' 条/年，鱼塘会卖空';
-    harvestDetail.textContent = '你现在卖 ' + curFish + ' 条 > 上限 ' + hmFish + ' 条，鱼群会一路掉到 0。';
+    harvestTag.textContent = '⚠ Too much — over ' + hmFish + ' /year the pond empties';
+    harvestDetail.textContent = 'You sell ' + curFish + ' > limit ' + hmFish + ' — the fish crash to 0.';
   }
+  const balFill = document.getElementById('balFill');
+  balFill.style.width = Math.min(100, Math.round(curFish / Math.max(hmFish, 1) * 100)) + '%';
+  balFill.className = 'bal-fill ' + (ok ? 'safe' : 'risk');
+  document.getElementById('balCap').textContent = hmFish + ' /year';
+  document.getElementById('balSell').textContent = curFish + ' /year';
+  const balTag = document.getElementById('balTag');
+  balTag.className = 'baltag ' + (ok ? 'safe' : 'risk');
+  balTag.textContent = ok ? '✓ Safe' : '⚠ Over';
+
   drawHarvest(r, H, ok);
+  animatePond6(r, H);
 }
 
 // ---- quiz ----
@@ -622,7 +722,6 @@ document.querySelectorAll('.q').forEach(q => {
 // ---- wiring ----
 function updateAll(){
   drawTime();
-  drawCobweb();
   drawCapacityMarker();
   animatePond(parseFloat(rSlider.value));
   document.querySelectorAll('.presets button').forEach(b =>
@@ -634,7 +733,7 @@ document.querySelectorAll('.presets button').forEach(btn => {
 });
 rSlider.addEventListener('input', updateAll);
 
-// ---- 在承载力曲线上拖动红竖线 ----
+// ---- Drag the red line on the carrying-capacity curve ----
 const rFromX = x => Math.max(1.0, Math.min(3.0, 1.0 + (3.0-1.0)*((x-40)/(CW2-60))));
 let capDrag = false;
 capCanvas.addEventListener('pointerdown', e => {
@@ -674,7 +773,7 @@ function showStep(n){
   curStep.textContent = step;
   pgNow.textContent = step;
   prevBtn.disabled = step === 1;
-  nextBtn.innerHTML = step === total ? '完成 🎉' : '下一步 →';
+  nextBtn.innerHTML = step === total ? 'Finish 🎉' : 'Next →';
   dots.forEach((d,i) => {
     d.classList.toggle('current', i+1 === step);
     d.classList.toggle('done', i+1 < step);
@@ -683,8 +782,38 @@ function showStep(n){
 }
 
 prevBtn.addEventListener('click', () => showStep(step-1));
-nextBtn.addEventListener('click', () => { if(step < total) showStep(step+1); });
+nextBtn.addEventListener('click', () => {
+  if(step < total) { showStep(step+1); }
+  else {
+    const teacher = document.querySelector('.teacher');
+    if(teacher){ teacher.open = true; teacher.scrollIntoView({behavior:'smooth'}); }
+  }
+});
 dots.forEach(d => d.addEventListener('click', () => showStep(+d.dataset.dot)));
+
+// ---- reset ----
+document.getElementById('resetBtn').addEventListener('click', () => {
+  rSlider.value = '2.50';
+  r2.value = '2.80';
+  hSlider.value = '0.10';
+  lastFishN = -1; lastFishN6 = -1;
+  const ad = document.getElementById('abstractDemo');
+  ad.classList.remove('collapsed');
+  document.getElementById('absBtn').textContent = '▶ Click: turn a pond of fish into one number';
+  document.querySelectorAll('.q').forEach(q => {
+    q.querySelectorAll('.opts button').forEach(b => { b.removeAttribute('data-done'); b.classList.remove('correct','wrong'); });
+    q.querySelectorAll('.fb').forEach(fb => fb.style.display = 'none');
+  });
+  updateAll();
+  updateHarvest();
+});
+
+// ---- Abstraction demo (step 2) ----
+document.getElementById('absBtn').addEventListener('click', () => {
+  const d = document.getElementById('abstractDemo');
+  d.classList.toggle('collapsed');
+  document.getElementById('absBtn').textContent = d.classList.contains('collapsed') ? '↺ Play again' : '▶ Click: turn a pond of fish into one number';
+});
 
 // initial draw
 drawCapacity();

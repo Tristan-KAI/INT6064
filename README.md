@@ -1,19 +1,66 @@
-# INT6064 小组项目 · 鱼塘的可持续捕捞
+# INT6064 Group 20 — Sustainable Fishing of a Fish Pond
 
-Coding and Computational Thinking（INT6064）— Group Project
+A two-lesson teaching module (S4–S5) on sustainable harvesting, built around the discrete logistic map:
 
-**在线 demo：https://int6064final.vercel.app/**
+```
+P(t+1) = r · P(t) · (1 − P(t))
+```
 
-用 Python 探究「一个鱼塘一年最多能捕多少鱼」——Logistic 模型 + 承载力 + 可持续捕捞，面向香港 S4–S5 中学生。
+The pond is reduced to one number `P` — the fraction of carrying capacity in use. Students change the
+growth rate `r` and the harvest `H`, watch the population settle, and work out the largest harvest that
+still leaves a living pond.
 
-## 代码
+**Live web demo:** <https://int6064final.vercel.app/>
 
-| 文件 | 说明 |
+## Contents
+
+```
+scratch/    the Scratch 3 project
+web/        offline browser version of the same model
+python/     the model in Python
+notebook/   the notebook students fill in
+docs/       teacher notes, slides, AI record, descriptive paragraph
+```
+
+| Folder | File | What it is |
+|---|---|---|
+| `scratch/` | `logistic-map.sb3` | Scratch 3 project — three screens: the pond, the running model, the result |
+| `web/` | `index.html` | Offline browser version (open the file, no internet needed) |
+| `python/` | `logistic_map.py` | The model in Python, in four steps (growth → carrying capacity → harvest) |
+| `notebook/` | `teaching-notebook.ipynb` | The notebook students fill in (one blank line: the update rule) |
+| `docs/` | `teacher-notes.docx` | Two-lesson plan, minute by minute, with expected answers |
+| `docs/` | `slides.pdf` / `slides.pptx` | 16-slide presentation (view / edit) |
+| `docs/` | `artifact-paragraph.docx` | The descriptive paragraph for submission |
+| `docs/` | `ai-use-record.docx` | Written record of how generative AI was used |
+
+## How to run the Scratch project
+
+1. Open <https://scratch.mit.edu/projects/editor/> (no login needed)
+2. **File → Load from your computer →** `scratch/logistic-map.sb3`
+3. Click the green flag, then **START**, then **RUN**
+
+## What students should see
+
+| Screen | What happens |
 |---|---|
-| `web/index.html` | 引导式网页 demo（纯前端，canvas 可视化） |
-| `logistic_map.py` | 约 10 行 Python 核心模型 |
-| `Logistic映射-教学Notebook.ipynb` | Colab 填空版教学 Notebook |
+| 1 · Your pond | 100 fish in a 1000-fish pond — `P = 100/1000 = 0.1` |
+| 2 · Pond simulator | Press RUN: the curve rises, overshoots, and settles at `P* = 0.643` |
+| 3 · The ceiling | Raise `H` until the curve collapses; `H_max = (r−1)²/(4r) = 0.289` → **289 fish a year** |
 
-## 主线（一句话）
+## The answer
 
-鱼会生 → 塘有限 → 稳定在承载力 `P* = 1 − 1/r` → 卖得比增长少，就能可持续捕捞。
+With `r = 2.8` and a capacity of 1000 fish, the pond settles at **64% (about 643 fish)**.
+The largest harvest that keeps it alive is `(r−1)²/(4r) = 0.289`, i.e. **289 fish a year** —
+and at that harvest the pond is held at only about a third full, not 64%.
+
+## Computational thinking
+
+- **Decomposition** — the rule splits into growth `rP` and crowding `(1−P)`
+- **Abstraction** — a whole pond becomes one number `P`
+- **Algorithms** — one update rule becomes a loop
+- **Pattern recognition** — the same equation in three representations: by hand, blocks, code
+- **Evaluation** — why 64% and not 100%; why the sustainable harvest is not the annual growth
+
+---
+
+INT6064 Coding and Computational Thinking · Group 20 · LI Zhuguang (11750868)
