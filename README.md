@@ -8,59 +8,47 @@ P(t+1) = r · P(t) · (1 − P(t))
 
 The pond is reduced to one number `P` — the fraction of carrying capacity in use. Students change the
 growth rate `r` and the harvest `H`, watch the population settle, and work out the largest harvest that
-still leaves a living pond.
+still leaves a living pond. The answer for `r = 2.8` and a pond of 1000 fish is **289 fish per year**,
+and the pond settles at **64%** full rather than 100%.
 
-**Live web demo:** <https://int6064final.vercel.app/>
+## What is in each folder
 
-## Contents
+This repository mirrors the three Moodle submission windows.
 
-```
-scratch/    the Scratch 3 project
-web/        offline browser version of the same model
-python/     the model in Python
-notebook/   the notebook students fill in
-docs/       teacher notes, slides, AI record, descriptive paragraph
-```
-
-| Folder | File | What it is |
+| Folder | Moodle window | Contents |
 |---|---|---|
-| `scratch/` | `logistic-map.sb3` | Scratch 3 project — three screens: the pond, the running model, the result |
-| `web/` | `index.html` | Offline browser version (open the file, no internet needed) |
-| `python/` | `logistic_map.py` | The model in Python, in four steps (growth → carrying capacity → harvest) |
-| `notebook/` | `teaching-notebook.ipynb` | The notebook students fill in (one blank line: the update rule) |
-| `docs/` | `teacher-notes.docx` | Two-lesson plan, minute by minute, with expected answers |
-| `docs/` | `slides.pdf` / `slides.pptx` | 16-slide presentation (view / edit) |
-| `docs/` | `artifact-paragraph.docx` | The descriptive paragraph for submission |
-| `docs/` | `ai-use-record.docx` | Written record of how generative AI was used |
+| `01-group-submission-ct-stem-30/` | Group Coding / CT / STEM (30%) | the 4-item submission document, the slides (`.pptx` and `.pdf`) |
+| `02-group-written-report-10/` | Group Written Report (10%) | the 1,500–2,000 word report (A4, 12 pt) |
+| `03-individual-module-50/` | Individual Teaching Module (50%) | reflective paper, teacher notes, `cooling-lab.sb3` |
+| `90-source/` | the artefact itself | Scratch project, offline web version, Python, notebook, teacher notes, AI use record |
 
-## How to run the Scratch project
+## The artefact
 
-1. Open <https://scratch.mit.edu/projects/editor/> (no login needed)
-2. **File → Load from your computer →** `scratch/logistic-map.sb3`
-3. Click the green flag, then **START**, then **RUN**
+Four parts, used together:
 
-## What students should see
+1. **`90-source/scratch/logistic-map.sb3`** — three screens (pond → running model → result). Change `r` and `H`, press RUN, watch the curve settle against the carrying-capacity line.
+2. **`90-source/web/index.html`** — the same model as one offline HTML file, no server, no libraries. Also live at <https://int6064final.vercel.app/>.
+3. **`90-source/python/logistic_map.py`** and **`90-source/notebook/teaching-notebook.ipynb`** — the same rule in code; the notebook is the fill-in-the-blank version students complete.
+4. **`90-source/teacher-notes.docx`** — two 40-minute lessons, minute by minute, with teacher questions and expected answers.
 
-| Screen | What happens |
+### Opening the Scratch project
+
+1. Go to <https://scratch.mit.edu/projects/editor/> (no login needed).
+2. `File → Load from your computer` → choose `logistic-map.sb3`.
+3. Click the green flag, then **START** → **RUN**.
+
+Buttons: `r` / `H` adjust growth and harvest, `RESET` re-runs, `MENU` goes back.
+
+## The computational thinking
+
+| Concept | Where it shows up |
 |---|---|
-| 1 · Your pond | 100 fish in a 1000-fish pond — `P = 100/1000 = 0.1` |
-| 2 · Pond simulator | Press RUN: the curve rises, overshoots, and settles at `P* = 0.643` |
-| 3 · The ceiling | Raise `H` until the curve collapses; `H_max = (r−1)²/(4r) = 0.289` → **289 fish a year** |
+| Decomposition | the rule splits into growth `r·P` and crowding `1 − P` |
+| Abstraction | a whole pond becomes one number `P`; fish size, sex, location are dropped |
+| Algorithms | one update rule becomes a loop, run generation by generation |
+| Pattern recognition | the same equation appears unplugged, in blocks, and in code |
+| Evaluation | why the ceiling is 289 and why the pond stops at 64%, not 100% |
 
-## The answer
+## References
 
-With `r = 2.8` and a capacity of 1000 fish, the pond settles at **64% (about 643 fish)**.
-The largest harvest that keeps it alive is `(r−1)²/(4r) = 0.289`, i.e. **289 fish a year** —
-and at that harvest the pond is held at only about a third full, not 64%.
-
-## Computational thinking
-
-- **Decomposition** — the rule splits into growth `rP` and crowding `(1−P)`
-- **Abstraction** — a whole pond becomes one number `P`
-- **Algorithms** — one update rule becomes a loop
-- **Pattern recognition** — the same equation in three representations: by hand, blocks, code
-- **Evaluation** — why 64% and not 100%; why the sustainable harvest is not the annual growth
-
----
-
-INT6064 Coding and Computational Thinking · Group 20 · LI Zhuguang (11750868)
+Verhulst (1838) · May (1976) · Wing (2006) · Brennan & Resnick (2012) · Grover & Pea (2013) · Weintrop et al. (2016)
