@@ -20,15 +20,15 @@ This repository mirrors the three Moodle submission windows.
 | `01-group-submission-ct-stem-30/` | Group Coding / CT / STEM (30%) | the 4-item submission document, the slides (`.pptx` and `.pdf`) |
 | `02-group-written-report-10/` | Group Written Report (10%) | the 1,500–2,000 word report (A4, 12 pt) |
 | `03-individual-module-50/` | Individual Teaching Module (50%) | reflective paper, teacher notes, `cooling-lab.sb3` |
-| `90-source/` | the artefact itself | Scratch project, offline web version, Python, notebook, teacher notes, AI use record |
+| `90-source/` | the artefact itself | Scratch project, offline web version, notebook, teacher notes |
 
 ## The artefact
 
 Four parts, used together:
 
 1. **`90-source/scratch/logistic-map.sb3`** — three screens (pond → running model → result). Change `r` and `H`, press RUN, watch the curve settle against the carrying-capacity line.
-2. **`90-source/web/index.html`** — the same model as one offline HTML file, no server, no libraries. Also live at <https://int6064final.vercel.app/>.
-3. **`90-source/python/logistic_map.py`** and **`90-source/notebook/teaching-notebook.ipynb`** — the same rule in code; the notebook is the fill-in-the-blank version students complete.
+2. **`90-source/web/index.html`** — the same model as one offline HTML file, no server, no libraries.
+3. **`90-source/notebook/teaching-notebook.ipynb`** — the same rule in code; the fill-in-the-blank version students complete in lesson 2.
 4. **`90-source/teacher-notes.docx`** — two 40-minute lessons, minute by minute, with teacher questions and expected answers.
 
 ### Opening the Scratch project
