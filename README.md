@@ -59,6 +59,7 @@ Verhulst (1838) · May (1976) · Wing (2006) · Brennan & Resnick (2012) · Grov
 |---|---|
 | The interactive web demo (6 steps, drag r and H) | https://tristan-kai.github.io/INT6064/90-source/web/index.html |
 | The teaching notebook, rendered with its real outputs | https://tristan-kai.github.io/INT6064/90-source/notebook/teaching-notebook.html |
+| **Run** the teaching notebook (one click, opens in Colab) | https://colab.research.google.com/github/Tristan-KAI/INT6064/blob/main/90-source/notebook/teaching-notebook.ipynb |
 | The Scratch project | download `90-source/scratch/logistic-map.sb3` and open it in Scratch |
 
 GitHub shows the *source* of an `.html` file, not the rendered page — use the two links above.
