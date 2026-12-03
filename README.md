@@ -52,3 +52,13 @@ Buttons: `r` / `H` adjust growth and harvest, `RESET` re-runs, `MENU` goes back.
 ## References
 
 Verhulst (1838) · May (1976) · Wing (2006) · Brennan & Resnick (2012) · Grover & Pea (2013) · Weintrop et al. (2016)
+
+## Open it without installing anything
+
+| What | Link |
+|---|---|
+| The interactive web demo (6 steps, drag r and H) | https://tristan-kai.github.io/INT6064/90-source/web/index.html |
+| The teaching notebook, rendered with its real outputs | https://tristan-kai.github.io/INT6064/90-source/notebook/teaching-notebook.html |
+| The Scratch project | download `90-source/scratch/logistic-map.sb3` and open it in Scratch |
+
+GitHub shows the *source* of an `.html` file, not the rendered page — use the two links above.
